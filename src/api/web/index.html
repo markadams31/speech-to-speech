@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="A simple Voice Live demo: microphone audio is streamed to your API over WebSockets and relayed to Azure Voice Live."
+    />
+    <title>Voice Live demo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell" aria-labelledby="title">
+      <header class="hero">
+        <div class="eyebrow">Realtime speech</div>
+        <h1 id="title">Voice Live demo</h1>
+        <p class="lede">
+          Press <strong>Start</strong>, allow the microphone, then speak naturally. Your audio is sent to this API as
+          mono <span class="mono">24&nbsp;kHz</span> audio and relayed to Voice Live.
+        </p>
+      </header>
+
+      <section class="panel" aria-label="Connection status">
+        <div class="panel-header">
+          <h2 class="panel-title">Status</h2>
+          <div id="pill" class="pill pill-idle" aria-hidden="true">Idle</div>
+        </div>
+
+        <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">Idle</p>
+
+        <div class="mic">
+          <div class="mic-label-row">
+            <div class="mic-label">Microphone</div>
+            <meter
+              id="micLevel"
+              class="mic-level"
+              min="0"
+              max="1"
+              low="0.55"
+              high="0.78"
+              optimum="0.35"
+              value="0"
+              aria-label="Microphone level"
+            ></meter>
+          </div>
+          <div id="micMeter" class="mic-details" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="panel log-panel" aria-label="Voice Live activity">
+        <div class="panel-header">
+          <h2 class="panel-title">Activity</h2>
+          <button type="button" id="btnClearLog" class="btn btn-ghost">Clear</button>
+        </div>
+        <pre id="activityLog" class="activity-log" tabindex="0" aria-label="Activity log"></pre>
+      </section>
+
+      <div class="actions">
+        <button type="button" id="btnStart" class="btn btn-primary">Start</button>
+        <button type="button" id="btnStop" class="btn btn-secondary" disabled>Stop</button>
+      </div>
+
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

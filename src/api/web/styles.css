@@ -1,0 +1,358 @@
+:root {
+  color-scheme: light dark;
+
+  --bg0: #f3f5ff;
+  --bg1: #ffffff;
+  --text: #0f172a;
+  --muted: rgba(15, 23, 42, 0.68);
+  --faint: rgba(15, 23, 42, 0.52);
+  --border: rgba(15, 23, 42, 0.12);
+  --shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+
+  --panel: rgba(255, 255, 255, 0.78);
+  --panel-border: rgba(15, 23, 42, 0.12);
+
+  --primary: #2563eb;
+  --primary-contrast: #ffffff;
+  --danger: #b42318;
+
+  --pill-bg: rgba(15, 23, 42, 0.06);
+  --pill-text: rgba(15, 23, 42, 0.78);
+
+  --focus: rgba(37, 99, 235, 0.35);
+
+  --page-bg: radial-gradient(1200px 700px at 20% 0%, rgba(37, 99, 235, 0.18), transparent 55%),
+    radial-gradient(900px 600px at 90% 10%, rgba(99, 102, 241, 0.16), transparent 55%), var(--bg0);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg0: #070a12;
+    --bg1: #0b1220;
+    --text: rgba(255, 255, 255, 0.92);
+    --muted: rgba(255, 255, 255, 0.72);
+    --faint: rgba(255, 255, 255, 0.55);
+    --border: rgba(255, 255, 255, 0.12);
+    --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+
+    --panel: rgba(15, 23, 42, 0.55);
+    --panel-border: rgba(255, 255, 255, 0.12);
+
+    --primary: #60a5fa;
+    --primary-contrast: #071018;
+    --danger: #ff6b6b;
+
+    --pill-bg: rgba(255, 255, 255, 0.08);
+    --pill-text: rgba(255, 255, 255, 0.82);
+
+    --focus: rgba(96, 165, 250, 0.35);
+
+    --page-bg: radial-gradient(1200px 700px at 20% 0%, rgba(37, 99, 235, 0.22), transparent 55%),
+      radial-gradient(900px 600px at 90% 10%, rgba(99, 102, 241, 0.18), transparent 55%), var(--bg0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  min-height: 100dvh;
+  /* Outer breathing room without using top margin on `.shell` (which can expose `html`'s default background). */
+  padding-top: clamp(1rem, 3vw, 2.25rem);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  line-height: 1.45;
+  color: var(--text);
+  /* Paint the page background on `html` to avoid seams/margin-collapsing gaps above `body`. */
+  background: transparent;
+}
+
+html {
+  height: 100%;
+  background: var(--page-bg);
+  background-attachment: fixed;
+}
+
+.shell {
+  width: min(52rem, calc(100vw - 2rem));
+  /* Use padding (not margin) for outer spacing so we don't expose the default html background
+     above the first painted element — that commonly looks like a harsh horizontal line. */
+  margin: 0 auto;
+  /* Top padding is mostly handled by `body` now; keep internal padding comfortable. */
+  padding: clamp(1rem, 2.2vw, 1.25rem) clamp(1rem, 2.2vw, 1.25rem) clamp(2rem, 4vw, 3rem);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.25)) var(--bg1);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+@media (prefers-color-scheme: dark) {
+  .shell {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03)) var(--bg1);
+  }
+}
+
+.hero {
+  padding: 0.25rem 0.25rem 0.75rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #fff, rgba(37, 99, 235, 0.95));
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+h1 {
+  margin: 0.35rem 0 0.5rem;
+  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  margin: 0;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.95em;
+}
+
+.panel {
+  margin-top: 0.85rem;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+}
+
+.pill {
+  font-size: 0.82rem;
+  font-weight: 650;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  white-space: nowrap;
+}
+
+.pill-idle {
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+.pill-live {
+  border-color: rgba(22, 163, 74, 0.35);
+  background: rgba(22, 163, 74, 0.12);
+  color: rgba(15, 23, 42, 0.86);
+}
+
+.pill-error {
+  border-color: rgba(180, 35, 24, 0.35);
+  background: rgba(180, 35, 24, 0.12);
+  color: rgba(15, 23, 42, 0.9);
+}
+
+@media (prefers-color-scheme: dark) {
+  .pill-live {
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .pill-error {
+    color: rgba(255, 255, 255, 0.92);
+  }
+}
+
+.status {
+  margin: 0.15rem 0 0.75rem;
+  font-weight: 650;
+  font-size: 1.02rem;
+}
+
+.mic {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+.mic-label-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.mic-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.mic-level {
+  width: min(240px, 42vw);
+  height: 0.75rem;
+}
+
+.mic-details {
+  margin-top: 0.55rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+  min-height: 1.25rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.log-panel {
+  margin-top: 0.85rem;
+}
+
+.activity-log {
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  max-height: 16rem;
+  overflow: auto;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  background: rgba(15, 23, 42, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  outline: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .activity-log {
+    background: rgba(0, 0, 0, 0.18);
+  }
+}
+
+.activity-log:focus-visible {
+  box-shadow: 0 0 0 4px var(--focus);
+}
+
+.actions {
+  margin-top: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.62rem 0.95rem;
+  font-size: 1rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--focus);
+}
+
+.btn-primary {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.95), rgba(37, 99, 235, 0.82));
+  color: var(--primary-contrast);
+}
+
+.btn-primary:not(:disabled):hover {
+  border-color: rgba(37, 99, 235, 0.55);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
+}
+
+.btn-secondary {
+  background: rgba(15, 23, 42, 0.04);
+  color: var(--text);
+}
+
+.btn-secondary:not(:disabled):hover {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.btn-ghost {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.btn-ghost:not(:disabled):hover {
+  background: rgba(15, 23, 42, 0.05);
+  color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .btn-secondary:not(:disabled):hover {
+    background: rgba(255, 255, 255, 0.09);
+  }
+  .btn-ghost:not(:disabled):hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.fineprint {
+  margin: 0.85rem 0 0;
+  color: var(--faint);
+  font-size: 0.88rem;
+  max-width: 70ch;
+}

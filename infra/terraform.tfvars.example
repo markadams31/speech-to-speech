@@ -1,0 +1,12 @@
+# Copy this file to terraform.tfvars (same directory) and set real values.
+# terraform.tfvars is gitignored — do not commit secrets or your subscription ID
+
+# Subscription ID: `az account show --query id -o tsv` (after `az login`).
+subscription_id = "00000000-0000-0000-0000-000000000000"
+
+# Optional overrides (defaults are in variables.tf).
+# location       = "australiaeast"
+# project_name   = "speech2speech"
+# environment    = "dev"
+# app_service_sku = "B1"
+# python_version  = "3.12"
